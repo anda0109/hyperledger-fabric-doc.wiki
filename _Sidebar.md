@@ -27,7 +27,7 @@
 
 ## Tourials
 
-* [Writting your fisrt App](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-3.0-Migration-Guide)
+* [Writting your fisrt App](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Writing-Your-First-Application)
 * [Buidling your first network](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
 
 ## Communication
