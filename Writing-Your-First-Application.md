@@ -54,3 +54,17 @@ With our newly generated admin eCert, we will now communicate with the CA server
 
 node registerUser.js
 Similar to the admin enrollment, this program invokes a CSR and outputs the keys and eCert into the hfc-key-store subdirectory. So now we have identity material for two separate users – admin & user1. Time to interact with the ledger…
+
+## Querying the Ledger
+
+Queries are how you read data from the ledger. This data is stored as a series of key-value pairs, and you can query for the value of a single key, multiple keys, or – if the ledger is written in a rich data storage format like JSON – perform complex searches against it (looking for all assets that contain certain keywords, for example).
+This is a representation of how a query works:
+![](https://hyperledger-fabric.readthedocs.io/en/latest/_images/QueryingtheLedger.png)
+
+First, let’s run our query.js program to return a listing of all the cars on the ledger. We will use our second identity – user1 – as the signing entity for this application. The following line in our program specifies user1 as the signer:
+
+`fabric_client.getUserContext('user1', true);`
+Recall that the user1 enrollment material has already been placed into our hfc-key-store subdirectory, so we simply need to tell our application to grab that identity. With the user object defined, we can now proceed with reading from the ledger. A function that will query all the cars, queryAllCars, is pre-loaded in the app, so we can simply run the program as is:
+
+`node query.js`
+It should return something like this:
