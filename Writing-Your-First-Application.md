@@ -1,7 +1,8 @@
-> Note
+> 提示
 
-> If you’re not yet familiar with the fundamental architecture of a Fabric network, you may want to visit the Introduction and Building Your First Network documentation prior to continuing.
+> 如果你对Fabric网络的基本结构还不熟悉，你可能需要先看如何构建你的第一个网络部分后再进行本节的内容。If you’re not yet familiar with the fundamental architecture of a Fabric network, you may want to visit the Introduction and Building Your First Network documentation prior to continuing.
 
+在这一节中，我们将会从一个样例程序来理解Fabric应用的工作流程。这些应用包括它们所使用的智能合约，这里叫fabcar，提供了Fabric功能的一个完整展现。我们将会演示和CA的交互以及生成登记证书，并且利用这些身份来查询和更新Ledger。
 In this section we’ll be looking at a handful of sample programs to see how Fabric apps work. These apps (and the smart contract they use) – collectively known as fabcar – provide a broad demonstration of Fabric functionality. Notably, we will show the process for interacting with a Certificate Authority and generating enrollment certificates, after which we will leverage these identities to query and update a ledger.
 
 ## Install the clients & launch the network
