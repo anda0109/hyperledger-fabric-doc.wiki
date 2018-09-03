@@ -34,6 +34,23 @@ For a more in-depth look at the components in our fabcar network (and how they�
 
 Developers more interested in seeing what applications do – as well as looking at the code itself to see how an application is constructed – should continue. For now, the most important thing to know is that applications use a software development kit (SDK) to access the APIs that permit queries and updates to the ledger.
 
+## 登录Admin用户Enrolling the Admin User
+> Note
 
+> The following two sections involve communication with the Certificate Authority. You may find it useful to stream the CA logs when running the upcoming programs.
 
+To stream your CA logs, split your terminal or open a new shell and issue the following:
 
+docker logs -f ca.example.com
+Now hop back to your terminal with the fabcar content…
+
+When we launched our network, an admin user – admin – was registered with our Certificate Authority. Now we need to send an enroll call to the CA server and retrieve the enrollment certificate (eCert) for this user. We won’t delve into enrollment details here, but suffice it to say that the SDK and by extension our applications need this cert in order to form a user object for the admin. We will then use this admin object to subsequently register and enroll a new user. Send the admin enroll call to the CA server:
+
+node enrollAdmin.js
+This program will invoke a certificate signing request (CSR) and ultimately output an eCert and key material into a newly created folder – hfc-key-store – at the root of this project. Our apps will then look to this location when they need to create or load the identity objects for our various users.
+
+## 注册并登录user1 Register and Enroll user1
+With our newly generated admin eCert, we will now communicate with the CA server once more to register and enroll a new user. This user – user1 – will be the identity we use when querying and updating the ledger. It’s important to note here that it is the admin identity that is issuing the registration and enrollment calls for our new user (i.e. this user is acting in the role of a registrar). Send the register and enroll calls for user1:
+
+node registerUser.js
+Similar to the admin enrollment, this program invokes a CSR and outputs the keys and eCert into the hfc-key-store subdirectory. So now we have identity material for two separate users – admin & user1. Time to interact with the ledger…
