@@ -67,4 +67,5 @@ First, let’s run our query.js program to return a listing of all the cars on t
 Recall that the user1 enrollment material has already been placed into our hfc-key-store subdirectory, so we simply need to tell our application to grab that identity. With the user object defined, we can now proceed with reading from the ledger. A function that will query all the cars, queryAllCars, is pre-loaded in the app, so we can simply run the program as is:
 
 `node query.js`
+
 It should return something like this:
