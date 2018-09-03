@@ -69,3 +69,172 @@ Recall that the user1 enrollment material has already been placed into our hfc-k
 `node query.js`
 
 It should return something like this:
+> 查询的输出内容
+
+These are the 10 cars. A black Tesla Model S owned by Adriana, a red Ford Mustang owned by Brad, a violet Fiat Punto owned by Pari, and so on. The ledger is key-value based and, in our implementation, the key is CAR0 through CAR9. This will become particularly important in a moment.
+
+Let’s take a closer look at this program. Use an editor (e.g. atom or visual studio) and open query.js.
+
+The initial section of the application defines certain variables such as channel name, cert store location and network endpoints. In our sample app, these variables have been baked-in, but in a real app these variables would have to be specified by the app dev.
+
+var channel = fabric_client.newChannel('mychannel');
+var peer = fabric_client.newPeer('grpc://localhost:7051');
+channel.addPeer(peer);
+
+var member_user = null;
+var store_path = path.join(__dirname, 'hfc-key-store');
+console.log('Store path:'+store_path);
+var tx_id = null;
+This is the chunk where we construct our query:
+
+// queryCar chaincode function - requires 1 argument, ex: args: ['CAR4'],
+// queryAllCars chaincode function - requires no arguments , ex: args: [''],
+const request = {
+  //targets : --- letting this default to the peers assigned to the channel
+  chaincodeId: 'fabcar',
+  fcn: 'queryAllCars',
+  args: ['']
+};
+When the application ran, it invoked the fabcar chaincode on the peer, ran the queryAllCars function within it, and passed no arguments to it.
+
+To take a look at the available functions within our smart contract, navigate to the chaincode/fabcar/go subdirectory at the root of fabric-samples and open fabcar.go in your editor.
+
+Note
+
+These same functions are defined within the Node.js version of the fabcar chaincode.
+
+You’ll see that we have the following functions available to call: initLedger, queryCar, queryAllCars, createCar, and changeCarOwner.
+
+Let’s take a closer look at the queryAllCars function to see how it interacts with the ledger.
+
+func (s *SmartContract) queryAllCars(APIstub shim.ChaincodeStubInterface) sc.Response {
+
+      startKey := "CAR0"
+      endKey := "CAR999"
+
+      resultsIterator, err := APIstub.GetStateByRange(startKey, endKey)
+This defines the range of queryAllCars. Every car between CAR0 and CAR999 – 1,000 cars in all, assuming every key has been tagged properly – will be returned by the query.
+
+Below is a representation of how an app would call different functions in chaincode. Each function must be coded against an available API in the chaincode shim interface, which in turn allows the smart contract container to properly interface with the peer ledger.
+![](https://hyperledger-fabric.readthedocs.io/en/latest/_images/RunningtheSample.png)
+We can see our queryAllCars function, as well as one called createCar, that will allow us to update the ledger and ultimately append a new block to the chain in a moment.
+
+But first, go back to the query.js program and edit the constructor request to query CAR4. We do this by changing the function in query.js from queryAllCars to queryCar and passing CAR4 as the specific key.
+
+The query.js program should now look like this:
+
+const request = {
+  //targets : --- letting this default to the peers assigned to the channel
+  chaincodeId: 'fabcar',
+  fcn: 'queryCar',
+  args: ['CAR4']
+};
+Save the program and navigate back to your fabcar directory. Now run the program again:
+
+node query.js
+You should see the following:
+
+{"colour":"black","make":"Tesla","model":"S","owner":"Adriana"}
+If you go back and look at the result from when we queried every car before, you can see that CAR4 was Adriana’s black Tesla model S, which is the result that was returned here.
+
+Using the queryCar function, we can query against any key (e.g. CAR0) and get whatever make, model, color, and owner correspond to that car.
+
+Great. At this point you should be comfortable with the basic query functions in the smart contract and the handful of parameters in the query program. Time to update the ledger…
+
+## Updating the Ledger
+Now that we’ve done a few ledger queries and added a bit of code, we’re ready to update the ledger. There are a lot of potential updates we could make, but let’s start by creating a car.
+
+Below we can see how this process works. An update is proposed, endorsed, then returned to the application, which in turn sends it to be ordered and written to every peer’s ledger:
+![](https://hyperledger-fabric.readthedocs.io/en/latest/_images/UpdatingtheLedger.png)
+
+Our first update to the ledger will be to create a new car. We have a separate Javascript program – invoke.js – that we will use to make updates. Just as with queries, use an editor to open the program and navigate to the code block where we construct our invocation:
+
+// createCar chaincode function - requires 5 args, ex: args: ['CAR12', 'Honda', 'Accord', 'Black', 'Tom'],
+// changeCarOwner chaincode function - requires 2 args , ex: args: ['CAR10', 'Barry'],
+// must send the proposal to endorsing peers
+var request = {
+  //targets: let default to the peer assigned to the client
+  chaincodeId: 'fabcar',
+  fcn: '',
+  args: [''],
+  chainId: 'mychannel',
+  txId: tx_id
+};
+You’ll see that we can call one of two functions – createCar or changeCarOwner. First, let’s create a red Chevy Volt and give it to an owner named Nick. We’re up to CAR9 on our ledger, so we’ll use CAR10 as the identifying key here. Edit this code block to look like this:
+
+var request = {
+  //targets: let default to the peer assigned to the client
+  chaincodeId: 'fabcar',
+  fcn: 'createCar',
+  args: ['CAR10', 'Chevy', 'Volt', 'Red', 'Nick'],
+  chainId: 'mychannel',
+  txId: tx_id
+};
+Save it and run the program:
+
+node invoke.js
+There will be some output in the terminal about ProposalResponse and promises. However, all we’re concerned with is this message:
+
+The transaction has been committed on peer localhost:7053
+To see that this transaction has been written, go back to query.js and change the argument from CAR4 to CAR10.
+
+In other words, change this:
+
+const request = {
+  //targets : --- letting this default to the peers assigned to the channel
+  chaincodeId: 'fabcar',
+  fcn: 'queryCar',
+  args: ['CAR4']
+};
+To this:
+
+const request = {
+  //targets : --- letting this default to the peers assigned to the channel
+  chaincodeId: 'fabcar',
+  fcn: 'queryCar',
+  args: ['CAR10']
+};
+Save once again, then query:
+
+node query.js
+Which should return this:
+
+Response is  {"colour":"Red","make":"Chevy","model":"Volt","owner":"Nick"}
+Congratulations. You’ve created a car!
+
+So now that we’ve done that, let’s say that Nick is feeling generous and he wants to give his Chevy Volt to someone named Dave.
+
+To do this go back to invoke.js and change the function from createCar to changeCarOwner and input the arguments like this:
+
+var request = {
+  //targets: let default to the peer assigned to the client
+  chaincodeId: 'fabcar',
+  fcn: 'changeCarOwner',
+  args: ['CAR10', 'Dave'],
+  chainId: 'mychannel',
+  txId: tx_id
+};
+The first argument – CAR10 – reflects the car that will be changing owners. The second argument – Dave – defines the new owner of the car.
+
+Save and execute the program again:
+
+node invoke.js
+Now let’s query the ledger again and ensure that Dave is now associated with the CAR10 key:
+
+node query.js
+It should return this result:
+
+Response is  {"colour":"Red","make":"Chevy","model":"Volt","owner":"Dave"}
+The ownership of CAR10 has been changed from Nick to Dave.
+
+Note
+
+In a real world application the chaincode would likely have some access control logic. For example, only certain authorized users may create new cars, and only the car owner may transfer the car to somebody else.
+
+## Summary
+Now that we’ve done a few queries and a few updates, you should have a pretty good sense of how applications interact with the network. You’ve seen the basics of the roles smart contracts, APIs, and the SDK play in queries and updates and you should have a feel for how different kinds of applications could be used to perform other business tasks and operations.
+
+In subsequent documents we’ll learn how to actually write a smart contract and how some of these more low level application functions can be leveraged (especially relating to identity and membership services).
+
+## Additional Resources
+The Hyperledger Fabric Node SDK repo is an excellent resource for deeper documentation and sample code. You can also consult the Fabric community and component experts on Hyperledger Rocket Chat.
