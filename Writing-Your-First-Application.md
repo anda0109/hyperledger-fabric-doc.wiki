@@ -153,7 +153,10 @@ Save the program and navigate back to your fabcar directory. Now run the program
 node query.js
 You should see the following:
 
-{"colour":"black","make":"Tesla","model":"S","owner":"Adriana"}
+> Successfully loaded user1 from persistence
+> Query has completed, checking results
+> Response is  {"colour":"black","make":"Tesla","model":"S","owner":"Adriana"}
+
 If you go back and look at the result from when we queried every car before, you can see that CAR4 was Adriana’s black Tesla model S, which is the result that was returned here.
 
 Using the queryCar function, we can query against any key (e.g. CAR0) and get whatever make, model, color, and owner correspond to that car.
@@ -192,6 +195,10 @@ var request = {
 Save it and run the program:
 
 node invoke.js
+
+运行后报错：Failed to invoke successfully :: TypeError: fabric_client.newEventHub is not a function
+其解决方案参见：https://stackoverflow.com/questions/51436123/unable-to-find-neweventhub-function
+
 There will be some output in the terminal about ProposalResponse and promises. However, all we’re concerned with is this message:
 
 The transaction has been committed on peer localhost:7053
