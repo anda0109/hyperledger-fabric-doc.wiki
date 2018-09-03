@@ -23,6 +23,17 @@ You also have the option of running this tutorial against chaincode written in N
 
 `./startFabric.sh node`
 
+> Note
+
+> Be aware that the Node.js chaincode scenario will take roughly 90 seconds to complete; perhaps longer. The script is not hanging, rather the increased time is a result of the fabric-shim being installed as the chaincode image is being built.
+
+Alright, now that you’ve got a sample network and some code, let’s take a look at how the different pieces fit together.
+
+## How Applications Interact with the Network
+For a more in-depth look at the components in our fabcar network (and how they’re deployed) as well as how applications interact with those components on more of a granular level, see Understanding the Fabcar Network.
+
+Developers more interested in seeing what applications do – as well as looking at the code itself to see how an application is constructed – should continue. For now, the most important thing to know is that applications use a software development kit (SDK) to access the APIs that permit queries and updates to the ledger.
+
 
 
 
