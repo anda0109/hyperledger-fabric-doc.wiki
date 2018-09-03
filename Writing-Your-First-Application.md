@@ -46,14 +46,26 @@ Now hop back to your terminal with the fabcar content…
 
 When we launched our network, an admin user – admin – was registered with our Certificate Authority. Now we need to send an enroll call to the CA server and retrieve the enrollment certificate (eCert) for this user. We won’t delve into enrollment details here, but suffice it to say that the SDK and by extension our applications need this cert in order to form a user object for the admin. We will then use this admin object to subsequently register and enroll a new user. Send the admin enroll call to the CA server:
 
-node enrollAdmin.js
+`node enrollAdmin.js`
 This program will invoke a certificate signing request (CSR) and ultimately output an eCert and key material into a newly created folder – hfc-key-store – at the root of this project. Our apps will then look to this location when they need to create or load the identity objects for our various users.
+
+执行命令后输出如下：
+`Store path:/home/tang/work/fabric-samples/fabcar/hfc-key-store
+Successfully enrolled admin user "admin"
+Assigned the admin user to the fabric client ::{"name":"admin","mspid":"Org1MSP","roles":null,"affiliation":"","enrollmentSecret":"","enrollment":{"signingIdentity":"8ac6cabd144acc0a0209004cffc6950cdbec80143eb09c1eafae5d45051a032b","identity":{"certificate":"-----BEGIN CERTIFICATE-----\nMIICAjCCAaigAwIBAgIUXRiE5XN0p99qd+2yEp/hPmQycTUwCgYIKoZIzj0EAwIw\nczELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNh\nbiBGcmFuY2lzY28xGTAXBgNVBAoTEG9yZzEuZXhhbXBsZS5jb20xHDAaBgNVBAMT\nE2NhLm9yZzEuZXhhbXBsZS5jb20wHhcNMTgwOTAzMDYzNjAwWhcNMTkwOTAzMDY0\nMTAwWjAhMQ8wDQYDVQQLEwZjbGllbnQxDjAMBgNVBAMTBWFkbWluMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAEyORNhL2PUiHmf8Kx4zKpnTuiVVBMldXD0z2Rg19B\nsFP25pROc0g+IjvO1eeywgtFmnlf2pFQqabJrHjQETm0FKNsMGowDgYDVR0PAQH/\nBAQDAgeAMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFB4N7P2lNuM+MmaFogqyR2Ty\nrjW+MCsGA1UdIwQkMCKAIEI5qg3NdtruuLoM2nAYUdFFBNMarRst3dusalc2Xkl8\nMAoGCCqGSM49BAMCA0gAMEUCIQC6xJTeFYrtZEUkcb9FmODrQdFjTnCrIK5IogIB\nG75KHwIgVjQEPA54QIQxxL2DfGlY0HECH5oEut0Ut//bWwm3w8A=\n-----END CERTIFICATE-----\n"}}}
+`
 
 ## 注册并登录user1 Register and Enroll user1
 With our newly generated admin eCert, we will now communicate with the CA server once more to register and enroll a new user. This user – user1 – will be the identity we use when querying and updating the ledger. It’s important to note here that it is the admin identity that is issuing the registration and enrollment calls for our new user (i.e. this user is acting in the role of a registrar). Send the register and enroll calls for user1:
 
-node registerUser.js
+`node registerUser.js`
 Similar to the admin enrollment, this program invokes a CSR and outputs the keys and eCert into the hfc-key-store subdirectory. So now we have identity material for two separate users – admin & user1. Time to interact with the ledger…
+执行命令输出如下：
+`Store path:/home/tang/work/fabric-samples/fabcar/hfc-key-store
+Successfully loaded admin from persistence
+Successfully registered user1 - secret:BebIcdxROAeG
+Successfully enrolled member user "user1" 
+User1 was successfully registered and enrolled and is ready to interact with the fabric network`
 
 ## Querying the Ledger
 
