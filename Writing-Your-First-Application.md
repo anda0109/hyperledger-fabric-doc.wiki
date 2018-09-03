@@ -50,6 +50,7 @@ When we launched our network, an admin user – admin – was registered with ou
 This program will invoke a certificate signing request (CSR) and ultimately output an eCert and key material into a newly created folder – hfc-key-store – at the root of this project. Our apps will then look to this location when they need to create or load the identity objects for our various users.
 
 执行命令后输出如下：
+
 `Store path:/home/tang/work/fabric-samples/fabcar/hfc-key-store
 Successfully enrolled admin user "admin"
 Assigned the admin user to the fabric client ::{"name":"admin","mspid":"Org1MSP","roles":null,"affiliation":"","enrollmentSecret":"","enrollment":{"signingIdentity":"8ac6cabd144acc0a0209004cffc6950cdbec80143eb09c1eafae5d45051a032b","identity":{"certificate":"-----BEGIN CERTIFICATE-----\nMIICAjCCAaigAwIBAgIUXRiE5XN0p99qd+2yEp/hPmQycTUwCgYIKoZIzj0EAwIw\nczELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNh\nbiBGcmFuY2lzY28xGTAXBgNVBAoTEG9yZzEuZXhhbXBsZS5jb20xHDAaBgNVBAMT\nE2NhLm9yZzEuZXhhbXBsZS5jb20wHhcNMTgwOTAzMDYzNjAwWhcNMTkwOTAzMDY0\nMTAwWjAhMQ8wDQYDVQQLEwZjbGllbnQxDjAMBgNVBAMTBWFkbWluMFkwEwYHKoZI\nzj0CAQYIKoZIzj0DAQcDQgAEyORNhL2PUiHmf8Kx4zKpnTuiVVBMldXD0z2Rg19B\nsFP25pROc0g+IjvO1eeywgtFmnlf2pFQqabJrHjQETm0FKNsMGowDgYDVR0PAQH/\nBAQDAgeAMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFB4N7P2lNuM+MmaFogqyR2Ty\nrjW+MCsGA1UdIwQkMCKAIEI5qg3NdtruuLoM2nAYUdFFBNMarRst3dusalc2Xkl8\nMAoGCCqGSM49BAMCA0gAMEUCIQC6xJTeFYrtZEUkcb9FmODrQdFjTnCrIK5IogIB\nG75KHwIgVjQEPA54QIQxxL2DfGlY0HECH5oEut0Ut//bWwm3w8A=\n-----END CERTIFICATE-----\n"}}}
@@ -60,7 +61,9 @@ With our newly generated admin eCert, we will now communicate with the CA server
 
 `node registerUser.js`
 Similar to the admin enrollment, this program invokes a CSR and outputs the keys and eCert into the hfc-key-store subdirectory. So now we have identity material for two separate users – admin & user1. Time to interact with the ledger…
+
 执行命令输出如下：
+
 `Store path:/home/tang/work/fabric-samples/fabcar/hfc-key-store
 Successfully loaded admin from persistence
 Successfully registered user1 - secret:BebIcdxROAeG
