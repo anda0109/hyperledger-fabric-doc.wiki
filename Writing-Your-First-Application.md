@@ -13,6 +13,8 @@ Run the following command to install the Fabric dependencies for the application
 
 `npm install`
 
+注意，我用该命令安装后一直不可用，提示grpc相关错误。查阅资料需在此之前执行：npm install --save @google-cloud/vision
+
 运行startFabric.sh脚本启动你的网络。这条命令将会启动一系列的Fabric实体，并且运行一个由Golang编写的智能合约容器。
 Launch your network using the startFabric.sh shell script. This command will spin up our various Fabric entities and launch a smart contract container for chaincode written in Golang:
 
