@@ -83,8 +83,7 @@
 
 ## 2、package.json
 
-`
-{
+`{
     "name": "fabcar",
 
     "version": "1.0.0",
