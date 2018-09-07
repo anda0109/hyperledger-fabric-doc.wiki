@@ -44,20 +44,25 @@ startFabric.sh内容如下：
 
 `cd ../basic-network`
 
+# 启动基本网络，一个CA节点、一个Oderer节点、一个Peer节点
 `./start.sh`
 
 `# Now launch the CLI container in order to install, instantiate chaincode`
 
 `# and prime the ledger with our 10 cars`
 
+#启动CLI容器用于安装和实例化chaincode（智能合约）
 `docker-compose -f ./docker-compose.yml up -d cli`
 
+#安装fabcar智能合约
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode install -n fabcar -v 1.0 -p "$CC_SRC_PATH" -l "$LANGUAGE"`
 
+#实例化fabcar智能合约
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode instantiate -o orderer.example.com:7050 -C mychannel -n fabcar -l "$LANGUAGE" -v 1.0 -c '{"Args":[""]}' -P "OR ('Org1MSP.member','Org2MSP.member')"`
 
 `sleep 10`
 
+#调用fabcar智能合约的initLedger函数初始化数据
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode invoke -o orderer.example.com:7050 -C mychannel -n fabcar -c '{"function":"initLedger","Args":[""]}'`
 
 `printf "\nTotal setup execution time : $(($(date +%s) - starttime)) secs ...\n\n\n"`
