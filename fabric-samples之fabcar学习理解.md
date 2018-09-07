@@ -14,10 +14,15 @@ startFabric.sh内容如下：
 `set -e`
 
 `# don't rewrite paths for Windows Git Bash users`
+
 `export MSYS_NO_PATHCONV=1`
+
 `starttime=$(date +%s)`
+
 `LANGUAGE=${1:-"golang"}#运行脚本第一个参数为指定智能合约语言，例如startFabric.sh node，未指定参数默认为使用golang智能合约`
+
 `CC_SRC_PATH=github.com/fabcar/go`
+
 `if [ "$LANGUAGE" = "node" -o "$LANGUAGE" = "NODE" ]; then`
         `CC_SRC_PATH=/opt/gopath/src/github.com/fabcar/node`
 `fi`
