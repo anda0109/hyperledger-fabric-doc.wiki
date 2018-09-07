@@ -2,7 +2,7 @@
 ## fabcar下各文件说明
 > enrollAdmin.js     invoke.js       package.json    query.js        registerUser.js    startFabric.sh
 
-startFabric.sh内容如下：
+## 1、startFabric.sh
 
 `#!/bin/bash`
 
@@ -44,25 +44,30 @@ startFabric.sh内容如下：
 
 `cd ../basic-network`
 
-# 启动基本网络，一个CA节点、一个Oderer节点、一个Peer节点
+`# 启动基本网络，一个CA节点、一个Oderer节点、一个Peer节点`
+
 `./start.sh`
 
 `# Now launch the CLI container in order to install, instantiate chaincode`
 
 `# and prime the ledger with our 10 cars`
 
-#启动CLI容器用于安装和实例化chaincode（智能合约）
+`#启动CLI容器用于安装和实例化chaincode（智能合约）`
+
 `docker-compose -f ./docker-compose.yml up -d cli`
 
-#安装fabcar智能合约
+`#安装fabcar智能合约`
+
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode install -n fabcar -v 1.0 -p "$CC_SRC_PATH" -l "$LANGUAGE"`
 
-#实例化fabcar智能合约
+`#实例化fabcar智能合约`
+
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode instantiate -o orderer.example.com:7050 -C mychannel -n fabcar -l "$LANGUAGE" -v 1.0 -c '{"Args":[""]}' -P "OR ('Org1MSP.member','Org2MSP.member')"`
 
 `sleep 10`
 
-#调用fabcar智能合约的initLedger函数初始化数据
+`#调用fabcar智能合约的initLedger函数初始化数据`
+
 `docker exec -e "CORE_PEER_LOCALMSPID=Org1MSP" -e "CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/crypto/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp" cli peer chaincode invoke -o orderer.example.com:7050 -C mychannel -n fabcar -c '{"function":"initLedger","Args":[""]}'`
 
 `printf "\nTotal setup execution time : $(($(date +%s) - starttime)) secs ...\n\n\n"`
@@ -76,6 +81,31 @@ startFabric.sh内容如下：
 `printf "The 'node query.js' may be run at anytime once the user has been registered\n\n"`
 
 
+## 2、package.json
 
+`{`
+    `"name": "fabcar",`
+    `"version": "1.0.0",`
+    `"description": "Hyperledger Fabric Car Sample Application",`
+    `"main": "fabcar.js",`
+    `"scripts": {`
+        `"test": "echo \"Error: no test specified\" && exit 1"`
+    `},`
+    `"dependencies": {`
+        `"@google-cloud/vision": "^0.21.0",`
+        `"fabric-ca-client": "unstable",`
+        `"fabric-client": "unstable",`
+        `"grpc": "^1.14.1"`
+    `},`
+    `"author": "Anthony O'Dowd",`
+    `"license": "Apache-2.0",`
+    `"keywords": [`
+        `"Hyperledger",`
+        `"Fabric",`
+        `"Car",`
+        `"Sample",`
+        `"Application"`
+    `]`
+`}`
 
 
