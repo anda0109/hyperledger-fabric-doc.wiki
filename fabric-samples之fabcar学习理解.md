@@ -83,27 +83,50 @@
 
 ## 2、package.json
 
-`{
+`
+{
     "name": "fabcar",
+
     "version": "1.0.0",
+
     "description": "Hyperledger Fabric Car Sample Application",
+
     "main": "fabcar.js",
+
     "scripts": {
+
         "test": "echo \"Error: no test specified\" && exit 1"
+
     },
+
     "dependencies": {
+
         "@google-cloud/vision": "^0.21.0",
+
         "fabric-ca-client": "unstable",
+
         "fabric-client": "unstable",
+
         "grpc": "^1.14.1"
+
     },
+
     "author": "Anthony O'Dowd",
+
     "license": "Apache-2.0",
+
     "keywords": [
+
         "Hyperledger",
+
         "Fabric",
+
         "Car",
+
         "Sample",
+
         "Application"
+
     ]
+
 }`
