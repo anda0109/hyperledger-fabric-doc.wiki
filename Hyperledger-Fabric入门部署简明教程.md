@@ -116,28 +116,36 @@ fabcar是官方提供的一个简单的使用区块链存储汽车数据的应�
 
 3.2安装fabcar应用程序依赖
 执行命令:npm install
+
 3.3登记管理员
 执行命令:node enrollAdmin.js
+
 3.4注册和登记user1
 执行命令:node registerUser.js
+
 3.5执行查询
 执行命令:node query.js
+
 该命令会查询出链上的所有汽车资产。
 如果能够正确输出查询结果，则网络搭建完成。
 
 ## 4.区块浏览器搭建
+
 该应用需要以下条件：
 nodejs 8.11.x
 PostgreSQL 9.5 or greater
 apt-get install jq
+
 4.1Postgresql数据库安装
 https://www.cnblogs.com/zhaojonjon/p/7682187.html
+
 4.2数据库初始化
  	cd blockchain-explorer/app/persistence/fabric/postgreSQL/db
 执行以下命令：
 su postgres
 psql -v dbname=fabricexplorer -v user=hppoc -v passwd=123456 -f ./explorerpg.sql ;
 psql -v dbname=fabricexplorer -v user=hppoc -v passwd=123456 -f ./updatepg.sql
+
 4.3修改配置
 cd blockchain-explorer/app，修改explorerconfig.json文件中的数据库配置。
 
