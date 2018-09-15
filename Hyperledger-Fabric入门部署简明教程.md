@@ -28,7 +28,7 @@ Hyperledger Fabric基本网络及示例应用搭建
 4.5运行应用	8
 
 
-1.安装环境依赖
+## 1.安装环境依赖
 1.1安装最新版本的curl工具
 检查是否安装成功：
 	curl --version
@@ -47,7 +47,8 @@ npm --version
 环境为:node v8.11.1,npm 5.6.0
 1.5安装python2.7
 python --version
-2.搭建第一个网络
+
+## 2.搭建第一个网络
 2.1下载官方示例
 
 git clone https://github.com/hyperledger/fabric-samples.git 
@@ -101,7 +102,7 @@ peer chaincode invoke -o orderer.example.com:7050 --tls true --cafile /opt/gopat
 
 上述功能为执行智能合约mycc的invoke接口，即a向b转入10.
 
-3.构建第一个应用
+## 3.构建第一个应用
 cd fabric-samples/fabcar
 
 fabcar是官方提供的一个简单的使用区块链存储汽车数据的应用示例。每辆汽车有一个key值，例如CAR0、CAR1...，存储的数据包括洗车的颜色、厂商、车主等，通过应用可以增加汽车，转移汽车的所有权等。
@@ -124,7 +125,7 @@ fabcar是官方提供的一个简单的使用区块链存储汽车数据的应�
 该命令会查询出链上的所有汽车资产。
 如果能够正确输出查询结果，则网络搭建完成。
 
-4.区块浏览器搭建
+## 4.区块浏览器搭建
 该应用需要以下条件：
 nodejs 8.11.x
 PostgreSQL 9.5 or greater
@@ -160,6 +161,7 @@ cd blockchain-explorer/app，修改explorerconfig.json文件中的数据库配�
 cd blockchain-explorer/app/platform/fabric，修改config.json文件中fabric-path为本机的路径。
 
 4.4构建应用
+
 cd blockchain-explorer
 npm install
 cd blockchain-explorer/app/test
@@ -171,16 +173,22 @@ cd blockchain-explorer/app/platform/fabric，修改config.json文件中fabric-pa
 npm run build
 
 4.5运行应用
+
 修改blockchain-explorer/app/explorerconfig.json如下：
 "sync": {
     "type": "host"
  }
 
 cd blockchain-explorer/
+
 ./start.sh 启动区块浏览器服务
+
 访问 http://localhost:8080.
+
 ./stop.sh 停止区块浏览器服务
+
 ./syncstart.sh 同步区块 
+
 ./syncstop.sh停止同步区块
 
 
