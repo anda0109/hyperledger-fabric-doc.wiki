@@ -129,3 +129,20 @@
     ]
 
 }`
+该文件定义了应用需要依赖的node模块。
+
+## 3、enrollAdmin.js
+
+登录用户admin到ca服务器。
+
+## 4、registerUser.js
+
+注册并登录用户user1
+
+## 5、query.js
+
+使用用户user1调用智能合约mycc的query接口查询区块链上a的值。
+
+## 6、invoke.js
+
+使用user1的身份调用智能合约mycc的invoke接口从a转账10给b。
