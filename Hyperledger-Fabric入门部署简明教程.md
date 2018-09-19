@@ -192,6 +192,7 @@ cd blockchain-explorer/app/platform/fabric，修改config.json文件中fabric-pa
 4.5运行应用
 
 修改blockchain-explorer/app/explorerconfig.json如下：
+
 "sync": {
     "type": "host"
  }
