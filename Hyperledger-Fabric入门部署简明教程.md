@@ -171,14 +171,23 @@ cd blockchain-explorer/app/platform/fabric，修改config.json文件中fabric-pa
 4.4构建应用
 
 cd blockchain-explorer
+
 npm install
+
 cd blockchain-explorer/app/test
+
 npm install
+
 npm run test
+
 cd blockchain-explorer/client/
+
 npm install
+
 npm test -- -u --coverage
+
 npm run build
+
 
 4.5运行应用
 
