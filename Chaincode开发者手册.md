@@ -1,0 +1,9 @@
+# Chaincode开发者手册
+## 什么是chaincode
+Chaincode是由一段go、node.js或java实现的一级预定义接口的程序。Chaincode运行在一个安全的docker容器中，与背书节点互相隔离。应用程序通过发送交易调用Chaincode来初始化或管理账本状态。
+
+Chaincode通常用来处理一个网络成员达成共识的业务逻辑，和智能合约类似。Chaincode能够被一个提案事物调用来更新或查询账本。在同一网络的相同或不同通道中，通过给予合适的授权，一个chaincode可以调用另一个chaincdoe，或者访问另一个chaincode的账本状态。需要注意的是，如果被调用智能合约和调用智能合约在不同的通道中，只有查询操作是被允许的。也就是说，在不同通道上调用的chaincode只是一个查询，它不参与后续提交阶段的状态验证检查。
+
+在下面的部分，我们将会从开发者的角度来探索chaincode。我们将会通过一个简单的例子来深入理解Chaincode Shim API各个方法的目的。
+
+## Chaincode API
