@@ -1,0 +1,7 @@
+# 什么是Chaincode
+Chincode是一段通过go、node.js或者Java语言实现的包含一组预定义接口的程序。Chaincode运行在特定的容器之中，与背书节点互相隔离。应用程序通过发送交易调用Chaincode来对账本进行初始化或管理账本状态。
+
+Chaincode通常用来处理网络成员一致认可的业务逻辑，我们通常也把Chaincode称之为智能合约。不同Chaincode创建的账本状态是互相隔离的，因此其他Chaincode不能访问本Chaincode创建的账本状态。不过在同一网络下，通过授权的Chaincode可以访问其他Chaincode的账本状态。
+
+# 两个方面
+关于Chaincode指南，我们分为两个方面，一方面是针对区块链应用程序、解决方案开发者提供的《Chaincode开发指南》；另一个是区块链网络的操作者，他们也许并不想涉足chaincode应用的开发，不过却需要肩负管理区块链网络的责任，并运用Hyperledger Fabric API来安装、实例化与升级chaincode，该部分详见《Chaincode 操作手册》。
