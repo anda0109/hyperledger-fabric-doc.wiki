@@ -28,7 +28,7 @@
 ## Tourials
 
 * [写第一个Fabric应用](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Writing-Your-First-Application)
-* [Buidling your first network](https://github.com/onevcat/Kingfisher/wiki/Kingfisher-2.0-Migration-Guide)
+* [构建第一个Fabric网络](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E6%9E%84%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AAFabric%E7%BD%91%E7%BB%9C)
 
 ## Communication
 
