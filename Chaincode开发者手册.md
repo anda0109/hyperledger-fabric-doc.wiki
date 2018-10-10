@@ -7,3 +7,9 @@ Chaincode通常用来处理一个网络成员达成共识的业务逻辑，和�
 在下面的部分，我们将会从开发者的角度来探索chaincode。我们将会通过一个简单的例子来深入理解Chaincode Shim API各个方法的目的。
 
 ## Chaincode API
+
+每个chaincode程序都必须实现 chiancode接口 ，接口中的方法会在响应传来的交易时被调用。特别地，Init（初始化）方法会在chaincode接收到instantiate（实例化）或者upgrade(升级)交易时被调用，进而使得chaincode顺利执行必要的初始化操作，包括初始化应用的状态；Invoke（调用）方法会在响应invoke（调用）交易时被调用以执行交易。
+
+其他chaincode shim APIs中的接口被称为chaincode存根接口，用于访问及修改账本，并实现chaincode之间的互相调用。
+
+在本篇指南中，我们会通过实现一个能管理简单“资产”的chaincode应用范例来演示这些接口的使用方法。
