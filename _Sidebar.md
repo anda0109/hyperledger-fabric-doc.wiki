@@ -46,6 +46,13 @@
 * [Submit an issue](https://github.com/onevcat/Kingfisher/issues/new)
 * [Open a pull request](https://github.com/onevcat/Kingfisher/compare)
 
+## 安装部署手册
+
+* [写第一个Fabric应用](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E7%BC%96%E5%86%99%E7%AC%AC%E4%B8%80%E4%B8%AAFabric%E5%BA%94%E7%94%A8)
+* [构建第一个Fabric网络](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E6%9E%84%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AAFabric%E7%BD%91%E7%BB%9C)
+* [Chaincode指南](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Chaincode%E6%8C%87%E5%8D%97)
+* [Chaincode开发者手册](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Chaincode%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C)
+
 ## Information
 
 * [Change Log](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
