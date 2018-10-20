@@ -1,6 +1,6 @@
 ## 简介
 
-* [Introduction](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Introduction)
+* [简介](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Introduction)
 
 ## 关键概念
 
@@ -40,7 +40,7 @@
 * [Chaincode指南](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Chaincode%E6%8C%87%E5%8D%97)
 * [Chaincode开发者手册](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Chaincode%E5%BC%80%E5%8F%91%E8%80%85%E6%89%8B%E5%86%8C)
 
-## Communication
+## 命令参考手册
 
 * [FAQ](https://github.com/onevcat/Kingfisher/wiki/FAQ)
 * [Ask a question](http://stackoverflow.com/search?q=kingfisher)
@@ -52,9 +52,9 @@
 * [Hyperledger Fabric入门部署简明教程](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Hyperledger-Fabric%E5%85%A5%E9%97%A8%E9%83%A8%E7%BD%B2%E7%AE%80%E6%98%8E%E6%95%99%E7%A8%8B)
 
 
-## Information
+## 修改记录
 
-* [Change Log](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
+* [修改记录](https://github.com/onevcat/Kingfisher/blob/master/CHANGELOG.md)
 
 作者：anda0109
 
