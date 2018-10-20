@@ -2,4 +2,5 @@
 
 于是只好啃官方的英文文档，英文水平一般，但由于对相关领域有一定基础，基本上能够读懂。于是希望借此记录下来，一方面对自己的学习是一个督促，同时如果能够帮到其他人，就更加幸运了！
 
-https://hyperledgercn.github.io/hyperledgerDocs/build_network_zh/#181
+英文原版：https://hyperledger-fabric.readthedocs.io/en/latest/whatis.html
+参考翻译：https://hyperledgercn.github.io/hyperledgerDocs/build_network_zh/#181
