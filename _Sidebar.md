@@ -15,6 +15,10 @@
 * [Blockchain Network](http://onevcat.github.io/2323/)
 * [Blockchain Network](http://onevcat.github.io/2323/)
 
+## V1.3新特性
+
+* [V1.3新特性](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/V1.3%E6%96%B0%E7%89%B9%E6%80%A7)
+
 ## Getting Started
 
 * [Getting Started with Kingfisher](https://github.com/111)
