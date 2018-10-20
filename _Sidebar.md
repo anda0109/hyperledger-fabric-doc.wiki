@@ -1,8 +1,8 @@
-## Introduction
+## 简介
 
 * [Introduction](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Introduction)
 
-## Key concepts
+## 关键概念
 
 * [Introduction](https://github.com/111)
     * [What's a Blockchain?](https://github.com/onevcat/2222)
@@ -19,21 +19,21 @@
 
 * [V1.3新特性](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/V1.3%E6%96%B0%E7%89%B9%E6%80%A7)
 
-## Getting Started
+## 入门
 
 * [Getting Started with Kingfisher](https://github.com/111)
     * [Install Kingfisher](https://github.com/onevcat/2222)
     * [Cheat Sheet](https://github.com/333)
 * [API Reference](http://onevcat.github.io/2323/)
 
-## Developping Applications
+## 应用开发
 
 * [Getting Started with Kingfisher](https://github.com/111)
     * [Install Kingfisher](https://github.com/onevcat/2222)
     * [Cheat Sheet](https://github.com/333)
 * [API Reference](http://onevcat.github.io/2323/)
 
-## Tourials
+## 教程
 
 * [写第一个Fabric应用](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E7%BC%96%E5%86%99%E7%AC%AC%E4%B8%80%E4%B8%AAFabric%E5%BA%94%E7%94%A8)
 * [构建第一个Fabric网络](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E6%9E%84%E5%BB%BA%E7%AC%AC%E4%B8%80%E4%B8%AAFabric%E7%BD%91%E7%BB%9C)
