@@ -1,9 +1,6 @@
 ## Introduction
 
-* [Getting Started with Kingfisher](https://github.com/111)
-    * [Install Kingfisher](https://github.com/onevcat/2222)
-    * [Cheat Sheet](https://github.com/333)
-* [API Reference](http://onevcat.github.io/2323/)
+* [Introduction](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/Introduction)
 
 ## Key concepts
 
