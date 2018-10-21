@@ -97,6 +97,7 @@ The following applies to Ubuntu 16.04 users only.
 By default Ubuntu 16.04 comes with Python 3.5.1 installed as the python3 binary. The Fabric Node.js SDK requires an iteration of Python 2.7 in order for npm install operations to complete successfully. Retrieve the 2.7 version with the following command:
 
 sudo apt-get install python
+
 Check your version(s):
 
 python --version
@@ -105,30 +106,48 @@ python --version
 
 If you are developing on Windows 7, you will want to work within the Docker Quickstart Terminal which uses Git Bash and provides a better alternative to the built-in Windows shell.
 
+如果您在Windows 7上进行开发，则需要在使用Git Bash的Docker Quickstart终端中工作，并提供内置Windows shell的更好替代方案。
+
 However experience has shown this to be a poor development environment with limited functionality. It is suitable to run Docker based scenarios, such as Getting Started, but you may have difficulties with operations involving the make and docker commands.
+
+然而经验告诉我们这是一个功能有限的糟糕开发环境。它适合运行基于Docker的方案，例如Getting Started，但是您可能在涉及make和docker 命令的操作时遇到困难。
 
 On Windows 10 you should use the native Docker distribution and you may use the Windows PowerShell. However, for the binaries command to succeed you will still need to have the uname command available. You can get it as part of Git but beware that only the 64bit version is supported.
 
+在Windows10下你应该使用本地Docker构建，并且你需要使用Windows PowerShell。但是，要使二进制命令成功，您仍需要使用该uname命令。你可以把它作为Git的一部分，但要注意只支持64位版本。
+
 Before running any git clone commands, run the following commands:
 
+在运行任何git clone命令之前，运行下面的命令：
+
 git config --global core.autocrlf false
+
 git config --global core.longpaths true
+
 You can check the setting of these parameters with the following commands:
 
+你可以通过下面的命令检查这些参数的设置：
+
 git config --get core.autocrlf
+
 git config --get core.longpaths
+
 These need to be false and true respectively.
+
+这些命令的结果都是true或者false。
 
 The curl command that comes with Git and Docker Toolbox is old and does not handle properly the redirect used in Getting Started. Make sure you install and use a newer version from the cURL downloads page
 
 For Node.js you also need the necessary Visual Studio C++ Build Tools which are freely available and can be installed with the following command:
 
 npm install --global windows-build-tools
+
 See the NPM windows-build-tools page for more details.
 
 Once this is done, you should also install the NPM GRPC module with the following command:
 
 npm install --global grpc
+
 Your environment should now be ready to go through the Getting Started samples and tutorials.
 
 Note
