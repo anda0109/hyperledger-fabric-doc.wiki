@@ -2,9 +2,13 @@
 
 Before we begin, if you haven’t already done so, you may wish to check that you have all the prerequisites below installed on the platform(s) on which you’ll be developing blockchain applications and/or operating Hyperledger Fabric.
 
+在开始之前，你需要检查是否安装了所有下面列出的依赖项在你的平台上，以便于可以进行区块链的开发和操作Hyperledger Fabric。
+
 # Install cURL
 
 Download the latest version of the cURL tool if it is not already installed or if you get errors running the curl commands from the documentation.
+
+下载最新版本的curl工具，如果你还没有安装或者运行curl命令时出错。
 
 Note
 
@@ -14,26 +18,48 @@ If you’re on Windows please see the specific note on Windows extras below.
 
 You will need the following installed on the platform on which you will be operating, or developing on (or for), Hyperledger Fabric:
 
+你需要安装以下列出的项在你的平台上：
+
 MacOSX, *nix, or Windows 10: Docker Docker version 17.06.2-ce or greater is required.
 Older versions of Windows: Docker Toolbox - again, Docker version Docker 17.06.2-ce or greater is required.
 You can check the version of Docker you have installed with the following command from a terminal prompt:
+
+MacOSX, *nix, or Windows 10: Docker17.06.2-ce或更高版本。
+
+Windows10以下版本: Docker Toolbox - again, Docker version Docker 17.06.2-ce or greater is required.
+
+你可以通过以下命令来检查你的docker版本：
 
 docker --version
 Note
 
 Installing Docker for Mac or Windows, or Docker Toolbox will also install Docker Compose. If you already had Docker installed, you should check that you have Docker Compose version 1.14.0 or greater installed. If not, we recommend that you install a more recent version of Docker.
 
+在Mac或者Windows上安装Docker，或者Docker Toolbox，Docker Compose同时会被安装。如果你已经安装了Docker，你需要检查Docker compose版本不低于1.14.0。如果不是，建议安装一个更高版本的Docker。
+
 You can check the version of Docker Compose you have installed with the following command from a terminal prompt:
 
+你可以使用下面的命令检查你所安装的Docker Compose的版本：
+
 docker-compose --version
-Go Programming Language
+
+# Go Programming Language
+
 Hyperledger Fabric uses the Go Programming Language for many of its components.
 
-# Go version 1.11.x is required.
+Hyperledger Fabric在它的很多组件中使用了Go语言。
+
+Go version 1.11.x is required.
+
+Go需要安装1.11.x版本。
 
 Given that we will be writing chaincode programs in Go, there are two environment variables you will need to set properly; you can make these settings permanent by placing them in the appropriate startup file, such as your personal ~/.bashrc file if you are using the bash shell under Linux.
 
+如果我们需要使用Go来写链码程序，有两个环境变量需要合理地设置；你可以把这些设置永久地放在一个合适的启动文件里，例如~/.bashrc文件，如果你使用的是Linux下的bash shell。
+
 First, you must set the environment variable GOPATH to point at the Go workspace containing the downloaded Fabric code base, with something like:
+
+首先，你必须设置GOPATH环境变量，指向包含已经下载的Fabric代码的工作空间，例如：
 
 export GOPATH=$HOME/go
 Note
