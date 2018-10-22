@@ -27,9 +27,7 @@
 
 ## 应用开发
 
-* [Getting Started with Kingfisher](https://github.com/111)
-    * [Install Kingfisher](https://github.com/onevcat/2222)
-    * [Cheat Sheet](https://github.com/333)
+* [应用开发](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E5%BC%80%E5%8F%91%E5%BA%94%E7%94%A8)
 * [API Reference](http://onevcat.github.io/2323/)
 
 ## 教程
