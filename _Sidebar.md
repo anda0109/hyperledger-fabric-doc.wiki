@@ -27,7 +27,7 @@
 
 ## 应用开发
 
-* [应用开发](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E5%BC%80%E5%8F%91%E5%BA%94%E7%94%A8)
+* [概述](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E5%BC%80%E5%8F%91%E5%BA%94%E7%94%A8)
 * [场景](https://github.com/anda0109/Hyperledger-Fabric-doc/wiki/%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF)
 
 ## 教程
