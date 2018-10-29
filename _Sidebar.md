@@ -5,11 +5,11 @@
 ## 关键概念
 
 * [Hyperledger Fabric功能](https://github.com/anda0109/hyperledger-fabric-doc/wiki/Hyperledger-Fabric%E5%8A%9F%E8%83%BD%E4%BB%8B%E7%BB%8D)
-* [Hyperledger Fabric Model](http://onevcat.github.io/2323/)
-* [Hyperledger Fabric Network](http://onevcat.github.io/2323/)
-* [Identity](http://onevcat.github.io/2323/)
-* [Membership](http://onevcat.github.io/2323/)
-* [Peers](http://onevcat.github.io/2323/)
+* [Hyperledger Fabric模型](http://onevcat.github.io/2323/)
+* [Hyperledger Fabric网络](http://onevcat.github.io/2323/)
+* [身份](http://onevcat.github.io/2323/)
+* [成员](http://onevcat.github.io/2323/)
+* [节点](http://onevcat.github.io/2323/)
 * [Private data](http://onevcat.github.io/2323/)
 * [Ledger](http://onevcat.github.io/2323/)
 * [Use cases](http://onevcat.github.io/2323/)
